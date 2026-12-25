@@ -4,14 +4,7 @@
 
 One Janus oscillator contains two phases that pull on each other. Connect up to 16 of these pairs in a ring and you can hear them drift, form groups and settle into a shared frequency. A single call to `Janus.ar` gives you one signal, even as the number of pairs changes. Use `Janus.kr` for modulation.
 
-[Installation](#installation) · [First sound](#first-sound) · [How it works](#how-it-works) · [Parameters](#parameters) · [한국어 가이드](Janus/README.md)
-
-<p align="center">
-  <img src="Janus/figures/ring.jpg" width="238" alt="Six Janus agents connected in a ring. Each has two phases with opposite frequency offsets.">
-  <img src="Janus/figures/coupling.jpg" width="445" alt="Three consecutive agents. Beta connects the phases within one agent and sigma connects the adjacent phases of neighbouring agents.">
-</p>
-
-*Each orange–blue pair is one agent. β controls the pull inside a pair (`coupling`). σ connects each pair to its neighbours (`link`).*
+[Installation](#installation) · [First sound](#first-sound) · [How it works](#how-it-works) · [Parameters](#parameters)
 
 ## Installation
 
@@ -212,7 +205,5 @@ To verify a local installation without opening an audio device, run the followin
 ```
 
 ## Background
-
-Janus grew out of Gyuchul Moon's [Coupled Oscillator Networks: Perspectives on Synchronization and Nonlinear Musical Frameworks](https://nime.org/proc/nime2024_60/) (NIME 2024). The diagrams above are from the model comparison in the accompanying poster.
 
 The ring model follows Z. G. Nicolaou, D. Eroglu and A. E. Motter, [Multifaceted Dynamics of Janus Oscillator Networks](https://doi.org/10.1103/PhysRevX.9.011017), *Physical Review X* **9**, 011017 (2019). The asymmetric coupling, trajectory feedback and audio readouts extend that model for SuperCollider.

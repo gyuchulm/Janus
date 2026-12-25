@@ -1,6 +1,6 @@
 # Janus에서 동기화는 어떻게 들릴까
 
-[직접 비교할 SC 코드](Examples/Listen.scd) · [위상과 파형 플롯](Examples/Plot.scd) · [UGen 입력 사전](README.md) · [Installation](../README.md#installation)
+[직접 비교할 SC 코드](Examples/Listen.scd) · [위상과 파형 플롯](Examples/Plot.scd) · [UGen 입력 사전](../README.md#parameters) · [Installation](../README.md#installation)
 
 ## 한 쌍에서 반복이 들리는 이유
 
