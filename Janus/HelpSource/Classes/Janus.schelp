@@ -1,0 +1,55 @@
+CLASS:: Janus
+SUMMARY:: Coupled phases with trajectory feedback, velocity and additive readouts
+CATEGORIES:: UGens>Generators>Nonlinear
+RELATED:: Classes/SinOsc, Classes/PMOsc, Classes/FBSineL
+
+DESCRIPTION::
+A Janus agent contains two coupled phases. Multiple agents form a ring inside one UGen. Its default output is a single signal even when the number of agents changes. Changing the readout leaves the underlying phase dynamics intact. Arrays retain SuperCollider multichannel expansion and instantiate independent networks.
+
+At code::motion: 0, skew: 0:: the phase dynamics follow the nearest-neighbour Janus equations of Nicolaou, Eroglu and Motter, link::https://doi.org/10.1103/PhysRevX.9.011017::. The asymmetric coupling, trajectory feedback and signal readouts are specific to this UGen.
+
+CLASSMETHODS::
+private:: build
+
+METHOD:: ar, kr
+argument:: freq
+Natural center frequency in Hz, 120 for audio and 0.3 for control.
+argument:: spread
+Difference between the two natural frequencies in Hz, 18 or 0.2.
+argument:: coupling
+Coupling within each agent in Hz, 6 or 0.07.
+argument:: shape
+At zero the non-additive signal is the mean Y coordinate. At one, motion blends cross-phase modulation with a signed velocity across a curve in the XY plane.
+argument:: agents
+Number of agents in the ring from 1 to 16. The wave and xy outputs also accept control-rate modulation. Surviving phases continue through a resize.
+argument:: link
+Coupling between neighbours in Hz, 8 or 0.08. Set to 0 for uncoupled agents.
+argument:: detune
+Scale of the fixed center frequency offsets around the ring, 8 or 0.08 Hz.
+argument:: mul
+Output scale.
+argument:: add
+Output offset.
+argument:: output
+Fixed symbol. code::\wave:: yields one signal for the network. code::\xy:: yields its two mean coordinates. For a fixed agent count, code::\agents:: yields one raw waveform per agent and code::\state:: yields raw wave, phase A, phase B in cycles for each agent.
+argument:: solo
+Monitor a single agent by its one-based index. Zero returns the ensemble. Only for the wave output.
+argument:: skew
+Signed internal coupling asymmetry, from -1 to 1. Zero is reciprocal.
+argument:: additive
+For two or more agents blend from collective phase modulation (0) to a harmonic sum (1). Defaults to 0.75 at audio rate and 0 at control rate.
+argument:: tilt
+Harmonic amplitude rolloff exponent, 0 to 2. At 1 the weights are proportional to 1/h.
+argument:: motion
+Trajectory feedback from 0 to 1, default 0.75. Every three turns of RMS phase travel each pair samples its path. Two previous states alter the subsequent phase velocities. Zero preserves the 0.2 equations and readout.
+returns::
+A single signal per network by default.
+discussion::
+The native solver updates all phases together using midpoint steps. The additive branch fades high partials near Nyquist. The cross-phase and velocity signals can alias at high frequencies.
+
+EXAMPLES::
+code::
+{ Janus.ar(140, spread:16, coupling:7.6, shape:1, motion:1, mul:0.04) }.play;
+{ Janus.ar(140, spread:16, coupling:36, agents:8, link:8, detune:6, additive:1, motion:0, mul:0.04) }.play;
+{ Janus.kr(0.5, 0.4, 0.17, output: \xy) }.plot(6);
+::

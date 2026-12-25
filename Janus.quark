@@ -1,0 +1,8 @@
+(
+    name: "Janus",
+    version: "0.3.1",
+    author: "Gyuchul Moon",
+    summary: "A coupled oscillator UGen for SuperCollider with trajectory feedback and additive synthesis.",
+    schelp: "Janus",
+    dependencies: []
+)
